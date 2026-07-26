@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emirhan Ayaz | Portfolio</title>
+    <style>
+        html { scroll-behavior: smooth; }
+
+        :root {
+            --bg-color: #0a0a0a; 
+            --bg-secondary: #121212; 
+            --text-main: #ffffff; 
+            --text-muted: #a3a3a3; 
+            --accent-red: #b91c1c; 
+            --border-color: #262626; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; line-height: 1.6; }
+
+        nav { width: 100%; padding: 2rem 5%; display: flex; justify-content: space-between; align-items: center; background: transparent; position: absolute; top: 0; z-index: 100; }
+        .logo { font-weight: 800; font-size: 1.5rem; letter-spacing: 2px; color: var(--text-main); text-transform: uppercase; }
+        .logo span { color: var(--accent-red); }
+
+        .hero { min-height: 100vh; display: flex; align-items: center; padding: 0 5%; background-image: linear-gradient(to right, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.7) 50%, rgba(10, 10, 10, 0.4) 100%), url('hero-image.jpg'); background-size: cover; background-position: center; background-attachment: fixed; }
+        .hero-content { max-width: 800px; z-index: 2; }
+        h1 { font-size: clamp(3.5rem, 6vw, 6.5rem); font-weight: 800; margin-bottom: 1rem; line-height: 1.05; letter-spacing: -2px; text-shadow: 2px 4px 10px rgba(0,0,0,0.5); }
+        h1 span { color: transparent; -webkit-text-stroke: 1px var(--text-main); }
+        p.subtitle { font-size: clamp(1.1rem, 2vw, 1.3rem); color: var(--text-muted); margin-bottom: 3rem; max-width: 550px; text-shadow: 1px 2px 5px rgba(0,0,0,0.8); }
+        .btn { display: inline-block; padding: 16px 36px; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: all 0.3s ease; color: var(--text-main); background-color: var(--accent-red); border: 1px solid var(--accent-red); box-shadow: 0 4px 15px rgba(185, 28, 28, 0.3); }
+        .btn:hover { background-color: transparent; box-shadow: none; }
+
+        .about-section { padding: 8rem 5% 4rem 5%; background-color: var(--bg-color); }
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .about-text p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8; }
+        .about-text p strong { color: var(--text-main); font-weight: 600; }
+        .skills-category { margin-bottom: 2rem; }
+        .skills-category h3 { font-size: 1rem; color: var(--text-main); margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        .portfolio-section { padding: 4rem 5% 6rem 5%; }
+        .category-title { font-size: 1.5rem; font-weight: 700; color: var(--text-main); letter-spacing: 1px; display: flex; align-items: center; gap: 1rem; text-transform: uppercase; margin-bottom: 2rem; }
+        .category-title::before { content: ""; width: 8px; height: 24px; background-color: var(--accent-red); border-radius: 2px; }
+
+        .slider-wrapper { position: relative; width: 100%; margin-bottom: 6rem; display: flex; align-items: center; }
+        .slider-btn { position: absolute; top: 50%; transform: translateY(-50%); z-index: 20; background-color: var(--bg-color); color: var(--text-main); border: 2px solid var(--accent-red); border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s ease; font-size: 1.5rem; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.8); }
+        .slider-btn.left { left: -25px; } .slider-btn.right { right: -25px; }
+        .slider-btn:hover { background-color: var(--accent-red); color: white; transform: translateY(-50%) scale(1.1); }
+        .slider-track { display: flex; gap: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; padding-bottom: 1.5rem; padding-top: 0.5rem; width: 100%; }
+        .slider-track::-webkit-scrollbar { display: none; }
+        .slider-track { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* FİLTRELEME İÇİN EKLENEN ANİMASYON CSS KODU */
+        .work-card.hide { display: none; }
+        .work-card.show { animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .work-card { background-color: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; transition: transform 0.3s ease, border-color 0.3s ease; cursor: pointer; scroll-snap-align: start; }
+        .work-card:hover { transform: translateY(-5px); border-color: var(--text-muted); }
+        .card-large { flex: 0 0 calc(50% - 1rem); min-width: 350px; }
+        
+        /* DİKEY KART GENİŞLİĞİ BİRAZ DARALTILDI DAHA İYİ OTURMASI İÇİN */
+        .card-vertical { flex: 0 0 calc(22% - 1.5rem); min-width: 250px; }
+        
+        .thumb-horizontal { width: 100%; aspect-ratio: 16 / 9; background-color: #1a1a1a; overflow: hidden; }
+        .thumb-horizontal iframe { width: 100%; height: 100%; object-fit: cover; }
+        
+        .thumb-vertical { width: 100%; aspect-ratio: 9 / 16; background-color: #1a1a1a; overflow: hidden; }
+        .thumb-vertical iframe { width: 100%; height: 100%; object-fit: cover; }
+        
+        .work-info { padding: 1.5rem; }
+        .work-info h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .work-info p { color: var(--text-muted); font-size: 0.95rem; }
+
+        .tech-stack { display: flex; gap: 0.5rem; margin-top: 1rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+        .tech-tag { background-color: rgba(255, 255, 255, 0.05); color: var(--text-muted); padding: 4px 12px; border-radius: 4px; font-size: 0.85rem; font-weight: 600; border: 1px solid var(--border-color); letter-spacing: 0.5px; }
+        .card-btn { display: inline-block; padding: 8px 18px; background-color: transparent; color: var(--accent-red); border: 1px solid var(--accent-red); border-radius: 4px; text-decoration: none; font-size: 0.9rem; font-weight: 600; transition: all 0.3s ease; }
+        .card-btn:hover { background-color: var(--accent-red); color: var(--text-main); }
+
+        .filter-menu { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .filter-btn { background: transparent; border: 1px solid var(--border-color); color: var(--text-muted); padding: 8px 20px; border-radius: 50px; cursor: pointer; font-weight: 600; transition: all 0.3s ease; }
+        .filter-btn:hover, .filter-btn.active { border-color: var(--text-main); color: var(--text-main); background-color: rgba(255, 255, 255, 0.05); }
+
+        footer { background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); padding: 6rem 5% 3rem 5%; text-align: center; }
+        .footer-content h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .footer-content p { color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1.1rem; }
+        .social-links { display: flex; justify-content: center; gap: 2rem; margin-top: 4rem; margin-bottom: 2rem; }
+        .social-links a { color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: color 0.3s ease; }
+        .social-links a:hover { color: var(--text-main); }
+        .copyright { color: #555 !important; font-size: 0.9rem !important; margin-bottom: 0 !important; }
+
+        @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 3rem; } }
+        @media (max-width: 768px) { .card-large { flex: 0 0 calc(100% - 2rem); } .card-vertical { flex: 0 0 calc(50% - 1rem); } .slider-btn.left { left: 0px; } .slider-btn.right { right: 0px; } }
+        @media (max-width: 480px) { .card-vertical { flex: 0 0 85%; } h1 { font-size: 3rem; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Emirhan<span>.</span></div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Yazılım.<br><span>Kurgu.</span><br>Tasarım.</h1>
+            <p class="subtitle">Kodun mantığı ile kurgunun estetiğini birleştiren yazılım geliştirici ve dijital içerik üreticisiyim.</p>
+            <a href="#portfolio" class="btn">Tüm İşlerimi Gör</a>
+        </div>
+    </section>
+
+    <!-- HAKKIMDA VE BECERİLER -->
+    <section id="about" class="about-section">
+        <div class="about-grid">
+            <div class="about-text">
+                <h2 class="category-title">Hakkımda</h2>
+                <p>Merhaba, ben Emirhan. Yazılım geliştirmeye tutkuyla bağlı bir <strong>Bilgisayar Programcılığı</strong> öğrencisi ve dijital içerik üreticisiyim.</p>
+                <p>Şu ana kadar C# ve .NET ile backend odaklı projeler geliştirip, katmanlı mimari (N-Tier) ve veritabanı yönetimi üzerine çalışmalar yaptım. Ancak sadece backend ile sınırlı kalmayıp front-end teknolojilerine ve veri bilimine de büyük ilgi duyuyor, kendimi bu alanlarda da sürekli geliştiriyorum. Sektördeki yeni teknolojileri öğrenmeye ve kendime katmaya her zaman hevesliyim.</p>
+                <p>Aynı zamanda freelance olarak video editörlüğü yapıyor, sosyal medya fenomenleri için kurgu ve içerik planlama süreçlerini yürütüyorum. Hedefim; staj ve çalışma hayatımda teknik altyapımı sürekli büyütecek ekiplerde yer almak ve edindiğim vizyonla dijital dünyada estetik, çalışan işler üretmek.</p>
+            </div>
+            
+            <div class="skills-wrapper">
+                <h2 class="category-title">Beceriler & Araçlar</h2>
+                
+                <div class="skills-category">
+                    <h3>Yazılım Geliştirme</h3>
+                    <div class="tech-stack">
+                        <span class="tech-tag">C# (OOP, Katmanlı Mimari)</span>
+                        <span class="tech-tag">ASP.NET</span>
+                        <span class="tech-tag">SQL Server</span>
+                        <span class="tech-tag">Python (Temel / Veri Bilimi)</span>
+                        <span class="tech-tag">HTML / CSS / JavaScript</span>
+                        <span class="tech-tag">Windows Forms</span>
+                    </div>
+                </div>
+
+                <div class="skills-category">
+                    <h3>Video Kurgu & İçerik Üretimi</h3>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Adobe Premiere Pro</span>
+                        <span class="tech-tag">CapCut</span>
+                        <span class="tech-tag">Adobe Photoshop</span>
+                        <span class="tech-tag">Video Kurgu & Montaj</span>
+                        <span class="tech-tag">Sosyal Medya Yönetimi</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="portfolio-section">
+        
+        <!-- YAZILIM ÇÖZÜMLERİ -->
+        <h2 class="category-title">Yazılım Çözümleri</h2>
+        <div class="slider-wrapper">
+            <button class="slider-btn left">&#8592;</button>
+            <div class="slider-track">
+                
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <img src="mechlo.jpg" alt="Mechlo Projesi" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="work-info">
+                        <h3>Mechlo - B2B Otomasyon</h3>
+                        <p>Endüstriyel Makine ve Servis Takip Sistemi.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">PHP</span>
+                            <span class="tech-tag">SQL Server</span>
+                            <span class="tech-tag">HTML/CSS</span>
+                        </div>
+                        <a href="https://github.com/ayazemirhan/MECHLO" target="_blank" class="card-btn">GitHub'da İncele</a>
+                    </div>
+                </div>
+
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <img src="fabritrack.jpg" alt="FabriTrack Projesi" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <div class="work-info">
+                        <h3>FabriTrack</h3>
+                        <p>Üretim ve Fabrika Takip Sistemi.</p>
+                        <div class="tech-stack">
+                            <span class="tech-tag">C#</span>
+                            <span class="tech-tag">.NET</span>
+                            <span class="tech-tag">SQL</span>
+                        </div>
+                        <a href="https://github.com/ayazemirhan/FabriTrack" target="_blank" class="card-btn">GitHub'da İncele</a>
+                    </div>
+                </div>
+
+            </div>
+            <button class="slider-btn right">&#8594;</button>
+        </div>
+
+        <!-- POST-PRODÜKSİYON (YATAY) -->
+        <h2 class="category-title">Post-Prodüksiyon (Yatay)</h2>
+        <div class="slider-wrapper">
+            <button class="slider-btn left">&#8592;</button>
+            <div class="slider-track">
+                
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/JZSL0-u7VdQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Tekirdağ’da Tolga Demirci Ziyareti</h3>
+                        <p>Profesyonel kurgu dinamikleri ve sinematik detaylarla hazırlanan özel gezi vlogu.</p>
+                    </div>
+                </div>
+                
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/DiVrMktsTSc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Trabzonspor Bşk. Adayı Röportajı</h3>
+                        <p>Röportaj akışında izleyiciyi sıkmayan profesyonel ses, renk ve ritim optimizasyonu.</p>
+                    </div>
+                </div>
+
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/HdjJR19brh8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Ben Yolcu Sen Hancı / Bölüm 1</h3>
+                        <p>Çoklu kamera yönetimi ve dinamik ses tasarımıyla desteklenen akıcı podcast kurgusu.</p>
+                    </div>
+                </div>
+
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/49FPCkomXE8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Ben Yolcu Sen Hancı / Bölüm 2</h3>
+                        <p>Uzun formatlı içeriklerde ritmi koruyan profesyonel akış ve post-prodüksiyon.</p>
+                    </div>
+                </div>
+
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/7RIZbmGO_7w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Şampiyonluk Vlogu!</h3>
+                        <p>Etkileyici renk paletleri ve dinamik geçişlerle anın coşkusunu yansıtan kurgu çalışması.</p>
+                    </div>
+                </div>
+
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/vtBljBCqD30" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Trabzon Ziyareti!</h3>
+                        <p>Hikaye anlatımını ön plana çıkaran akıcı geçiş teknikleriyle hazırlanan gezi vlogu.</p>
+                    </div>
+                </div>
+
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/_jtpEnqVJOU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Cem Mumcu Köy Evi Ziyareti</h3>
+                        <p>Doğal ortamın atmosferini hissettiren ses düzenlemesi ve renk derecelendirmesi (Color Grading).</p>
+                    </div>
+                </div>
+
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/UU2DHiY1d0k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Türkiye'nin İlk Trollü Korcan Cinemre!</h3>
+                        <p>İzleyici etkileşimini zirvede tutan, yüksek tempolu ve yaratıcı vlog kurgusu.</p>
+                    </div>
+                </div>
+
+                <div class="work-card card-large">
+                    <div class="thumb-horizontal">
+                        <iframe src="https://www.youtube.com/embed/SOKtSVdFVRw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Uğur Karakullukçu Stüdyo Ziyareti!</h3>
+                        <p>Profesyonel stüdyo ambiyansına uygun, ritmik düzenlemelerle tamamlanan özel çekim kurgusu.</p>
+                    </div>
+                </div>
+
+            </div>
+            <button class="slider-btn right">&#8594;</button>
+        </div>
+
+        <!-- SHORTS / DİKEY KURGULAR FİLTRELEME İLE -->
+        <h2 class="category-title">Kısa Format (Shorts)</h2>
+        
+        <!-- FİLTRE BUTONLARI (data-filter eklendi) -->
+        <div class="filter-menu">
+            <button class="filter-btn active" data-filter="all">Tümü</button>
+            <button class="filter-btn" data-filter="reklam">Reklam</button>
+            <button class="filter-btn" data-filter="kavramsal">Kavramsal</button>
+            <button class="filter-btn" data-filter="eglence">Eğlence</button>
+            <button class="filter-btn" data-filter="yapayzeka">Yapay Zeka</button>
+        </div>
+
+        <div class="slider-wrapper" style="margin-bottom: 2rem;">
+            <button class="slider-btn left">&#8592;</button>
+            
+            <!-- KARTLARA data-category EKLENDİ -->
+            <div class="slider-track" id="shorts-track">
+                
+                <!-- 1 -->
+                <div class="work-card card-vertical" data-category="kavramsal">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/71pY2jWlUhg" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>O mu Bu mu?</h3>
+                        <p>Zefor Kanalı için kurgulanmış, dinamik altyazı ve yüksek ritimli profesyonel konsept çekim.</p>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div class="work-card card-vertical" data-category="kavramsal">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/xB20i-qYAs0" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Kör Sıralama</h3>
+                        <p>Stüdyo ışığı ve profesyonel seslendirme akışıyla zenginleştirilmiş konsept içerik kurgusu.</p>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div class="work-card card-vertical" data-category="yapayzeka">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/bgd-HD6xLWY" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Yapay Zeka ile Üretim</h3>
+                        <p>Görsel üretim süreçleri ile AI seslendirmesinin birleştiği yenilikçi prompt kurgu denemesi.</p>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/R-Ife3imLss" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Sokak Adı</h3>
+                        <p>Mr.Fast19 için speed-ramp ve zoom-in efektleriyle güçlendirilmiş, tempolu sokak vlogu.</p>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/eVbawF2ev2g" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Haluk Abi</h3>
+                        <p>Fatih Yasin kanalına özel hazırlanan, izleyiciyi içine çeken hareketli ve eğlenceli vlog edit.</p>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/EjTDIta4sZo" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Çorum’da Ne Yapılır?</h3>
+                        <p>Akıcı sahneler ve dinamik müzik uyumuyla kurgulanan gezi vlogu (Mr.Fast19).</p>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/hVzPVlv1Ej4" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Hollanda’da Bir Gün!</h3>
+                        <p>Seyahat hissiyatını veren renk düzenlemeleri ve hızlı geçişlerle tasarlanan vlog çalışması.</p>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/EmKa578SmYQ" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Kuzey Güney</h3>
+                        <p>MysticPokeTR için hazırlanan; jump-cut ve pop-up ses efektleriyle zenginleştirilmiş yayın kesiti.</p>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/I-O9oc33dgk" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Ascended Paketi Açtım!</h3>
+                        <p>Anlık tepkileri vurgulayan zoom efektleri ve izlenmeyi artıran hızlı tempo.</p>
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/Mn-UbCqEoEM" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Ultraball Açtım!</h3>
+                        <p>Oyun/kutu açılımı konseptine uygun, sürükleyici ve eğlenceli Shorts kurgusu.</p>
+                    </div>
+                </div>
+
+                <!-- 11 -->
+                <div class="work-card card-vertical" data-category="reklam">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/LrNpkc1b8Z4" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>MysticPoke Çekiliş</h3>
+                        <p>İzleyiciyi harekete geçirmeye yönelik (Call to Action) tasarlanmış hızlı reklam duyurusu.</p>
+                    </div>
+                </div>
+
+                <!-- 12 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/MKSKY-7LICs" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Custom Pack Açtım!</h3>
+                        <p>Müzik ve görüntü senkronizasyonu ön planda tutulan izleyici odaklı kesit.</p>
+                    </div>
+                </div>
+
+                <!-- 13 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/JyafItWmmWs" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>28Dollar!</h3>
+                        <p>Şaşkınlık ve heyecan anlarının kurgusal zoom ve seslerle belirginleştirildiği çalışma.</p>
+                    </div>
+                </div>
+
+                <!-- 14 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/Q21nC90noQk" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>OP16 Paket Açtım!</h3>
+                        <p>Sosyal medya algoritmasına uygun, ilk 3 saniyesi kancalı (hook) hızlı kurgu.</p>
+                    </div>
+                </div>
+
+                <!-- 15 -->
+                <div class="work-card card-vertical" data-category="reklam">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/J4kjWoZwkhU" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Vitra Firmasına Reklam</h3>
+                        <p>Kurumsal marka kimliğine uygun renk paleti ve zarif geçişlerle hazırlanan dijital reklam filmi.</p>
+                    </div>
+                </div>
+
+                <!-- 16 -->
+                <div class="work-card card-vertical" data-category="reklam">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/aTrOt71zLi4" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Cappatria Otel Reklamı</h3>
+                        <p>Mekanın mimari estetiğini ve lüks atmosferini yansıtan sinematik tanıtım kurgusu.</p>
+                    </div>
+                </div>
+
+                <!-- 17 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/CF07eJhTy8E" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>OP16 Pack Açtım!</h3>
+                        <p>MysticPokeTR için hazırlanan ve platform dinamiklerine uyumlu dikey içerik tasarımı.</p>
+                    </div>
+                </div>
+
+                <!-- 18 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/JmrOrgyLcoQ" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Kart Fırlattım!</h3>
+                        <p>Aksiyonun ritmine göre ayarlanan görsel efektler ve speed-ramp içeren hareketli kurgu.</p>
+                    </div>
+                </div>
+
+                <!-- 19 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/7rRMl2Z8s5E" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Dövme Yaptırırken...</h3>
+                        <p>Vlog ve eğlence konseptinin bir arada kullanıldığı, hikaye odaklı yaratıcı edit.</p>
+                    </div>
+                </div>
+
+                <!-- 20 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/Ej1HNT-DPu0" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>OP16 Paket Açtım!</h3>
+                        <p>Tempolu ve izleyiciyi sıkmayan jump-cut teknikleriyle tasarlanmış hızlı tüketim kurgusu.</p>
+                    </div>
+                </div>
+
+                <!-- 21 -->
+                <div class="work-card card-vertical" data-category="eglence">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/1U_xsTqk6bk" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Mipz ile Paket Açtım!</h3>
+                        <p>İki kişinin enerjisini ekrana yansıtan, çapraz kurgu destekli eğlenceli bölüm kesiti.</p>
+                    </div>
+                </div>
+
+                <!-- 22 -->
+                <div class="work-card card-vertical" data-category="reklam">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/nYZTGTp7Zj8" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Mehmet Usta Reklamı</h3>
+                        <p>Yemek ürünlerini ön plana çıkaran yakın plan (macro) ve renk optimizasyonlu işletme reklamı.</p>
+                    </div>
+                </div>
+
+                <!-- 23 -->
+                <div class="work-card card-vertical" data-category="reklam">
+                    <div class="thumb-vertical">
+                        <iframe src="https://www.youtube.com/embed/GBRfMOOAw68" title="Shorts" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <div class="work-info">
+                        <h3>Mehmet Usta Reklamı 2</h3>
+                        <p>Görsel iştah açıcı renk paletleri ve sosyal medya akışına uygun dinamik lokanta tanıtımı.</p>
+                    </div>
+                </div>
+
+            </div>
+            <button class="slider-btn right">&#8594;</button>
+        </div>
+
+    </section>
+
+    <!-- İLETİŞİM / FOOTER BÖLÜMÜ -->
+    <footer id="contact">
+        <div class="footer-content">
+            <h2>Birlikte Çalışalım</h2>
+            <p>Sistem mimarisinden sinematik kurgulara, projelerinizi hayata geçirmek için buradayım.</p>
+            
+            <a href="mailto:ayazemirhan03@gmail.com" class="btn">Bana Ulaşın</a>
+            
+            <div class="social-links">
+                <a href="https://github.com/ayazemirhan" target="_blank">GitHub</a>
+                <a href="https://linkedin.com/in/nayazemirhan" target="_blank">LinkedIn</a>
+            </div>
+            
+            <p class="copyright">© 2026 Emirhan Ayaz. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Slayd (Kaydırma) İşlevleri
+        const wrappers = document.querySelectorAll('.slider-wrapper');
+        wrappers.forEach(wrapper => {
+            const track = wrapper.querySelector('.slider-track');
+            const btnLeft = wrapper.querySelector('.slider-btn.left');
+            const btnRight = wrapper.querySelector('.slider-btn.right');
+
+            btnRight.addEventListener('click', () => {
+                track.scrollBy({ left: 400, behavior: 'smooth' });
+            });
+
+            btnLeft.addEventListener('click', () => {
+                track.scrollBy({ left: -400, behavior: 'smooth' });
+            });
+        });
+
+        // Shorts Kategori Filtreleme Sihri (YENİ EKLENDİ)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const shortsCards = document.querySelectorAll('#shorts-track .work-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Tıklanan butona active class'ı ekle, diğerlerinden sil
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                // Tıklanan butonun category özelliğini al
+                const filterValue = btn.getAttribute('data-filter');
+
+                // Kartları filtrele
+                shortsCards.forEach(card => {
+                    // Önce hepsinden animasyon class'larını temizle
+                    card.classList.remove('show', 'hide');
+                    
+                    // Eğer 'all' seçildiyse veya kartın kategorisi butonla uyuşuyorsa göster
+                    if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                        card.style.display = 'block';
+                        // Biraz gecikme ile show animasyonunu tetikle
+                        setTimeout(() => {
+                            card.classList.add('show');
+                        }, 10);
+                    } else {
+                        // Uyuşmuyorsa gizle
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
