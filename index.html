@@ -37,7 +37,7 @@
   .hero { min-height: 100vh; display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 4rem; padding-top: 6rem; padding-bottom: 4rem; }
   .eyebrow { display: inline-block; color: var(--accent); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .85rem; margin-bottom: 1.2rem; }
   h1 { font-size: clamp(2.6rem, 5.5vw, 5.2rem); font-weight: 800; line-height: 1.05; letter-spacing: -2px; margin-bottom: 1.5rem; }
-  h1 .outline { color: transparent; -webkit-text-stroke: 1px var(--text); }
+  h1 .outline { color: var(--bg); text-shadow: 1px 0 #fff, -1px 0 #fff, 0 1px #fff, 0 -1px #fff, 1px 1px #fff, -1px -1px #fff, 1px -1px #fff, -1px 1px #fff; }
   .lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; }
   .cta { display: flex; gap: 1rem; flex-wrap: wrap; }
   .btn { display: inline-block; padding: 15px 32px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 1rem; border: 1px solid var(--accent); background: var(--accent); color: #fff; transition: all .25s; cursor: pointer; }
@@ -49,7 +49,7 @@
   .hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.6), transparent 40%); }
   .stats { display: flex; gap: 2.5rem; margin-top: 3rem; flex-wrap: wrap; }
   .stat b { display: block; font-size: 1.8rem; font-weight: 800; }
-  .stat span { color: var(--muted); font-size: .9rem; }
+  .stat span { color: var(--muted); font-size: .9rem; display: block; max-width: 11rem; line-height: 1.35; }
 
   /* CLIENTS STRIP */
   .clients { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem 0; background: var(--bg2); }
@@ -102,6 +102,10 @@
   .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .grid-v3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
   .note { color: #666; font-size: .85rem; margin-top: 1rem; }
+  .eps { display: flex; gap: .5rem; margin-top: .9rem; flex-wrap: wrap; }
+  .ep { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 50px; padding: 6px 14px; font-weight: 700; font-size: .82rem; cursor: pointer; min-height: 34px; }
+  .ep:hover { color: var(--text); border-color: #555; }
+  .ep.active { background: var(--accent); border-color: var(--accent); color: #fff; }
   .more-wrap { text-align: center; margin-top: 2rem; }
 
   /* PLACEHOLDER (link bekleyen işler) */
@@ -200,9 +204,9 @@
       <a href="https://instagram.com/emirhanayaz" target="_blank" rel="noopener" class="btn ghost" data-i18n="hero.cta2">Instagram'dan Yaz</a>
     </div>
     <div class="stats">
-      <div class="stat"><b>35+</b><span data-i18n="stat.videos">yayınlanmış iş</span></div>
+      <div class="stat"><b>2,4M+</b><span data-i18n="stat.views">aylık görüntüleme</span></div>
+      <div class="stat"><b>3</b><span data-i18n="stat.channels">kanalın tüm içeriği ve hesap yönetimi</span></div>
       <div class="stat"><b>10+</b><span data-i18n="stat.clients">marka ve kanal</span></div>
-      <div class="stat"><b>3</b><span data-i18n="stat.platforms">kanalın tüm içeriği</span></div>
     </div>
   </div>
   <div class="hero-photo"><img src="hero.jpg" alt="Emirhan Ayaz"></div>
@@ -212,7 +216,7 @@
   <div class="wrap">
     <span class="clients-label" data-i18n="clients.label">Çalıştığım marka ve kanallar</span>
     <div class="client-list">
-      <span>VitrA</span><span>Cappatria</span><span>Mr.Fast19</span><span>Zefor</span><span>Pullvibez</span><span>Mertikras</span><span>Fatih Yasin</span><span>Mehmet Usta</span><span>GenBee Digital</span>
+      <span>VitrA</span><span>Cappatria</span><span>Mr.Fast19</span><span>Zefor</span><span>Pullvibez</span><span>Mertikras</span><span>Fatih Yasin</span><span>Mehmet Usta</span><span>GenBee Digital</span><span>Balıkçım Şişli</span><span>Taksim Meydan Kahvesi</span>
     </div>
   </div>
 </div>
@@ -419,33 +423,32 @@ const SHORTS = [
 
 // AJANS / MARKA İŞLERİ — gıda markası Reels linklerini buraya ekle
 const BRAND_WORK = [
-  { id: "4dcJJz24xAg", client: "Balıkçım Restoran", title: "Canlı Müzik Duyurusu",
+  { id: "4dcJJz24xAg", client: "Balıkçım Şişli", title: "Canlı Müzik Duyurusu",
     tr: "Restoranın canlı müzik gecesi için sosyal medya duyuru videosu.", en: "Social media announcement for the restaurant's live music night." },
   { id: "LQ7dbjndoMQ", client: "Taksim Meydan Kahvesi", title: "Kahvaltı Tanıtımı",
     tr: "Kafenin kahvaltı sofrasını öne çıkaran iştah açıcı tanıtım.", en: "Appetizing promo showcasing the café's breakfast spread." },
 ]
 
 const LONG = [
+  { id: "JZSL0-u7VdQ", featured: true, client: "Vlog", title: "Tekirdağ'da Tolga Demirci Ev Ziyareti",
+    tr: "Sinematik detaylar, akıcı hikâye ve renk düzenlemesiyle ev ziyareti vlogu.", en: "Home-visit vlog with cinematic details, smooth storytelling and grading." },
+  { featured: true, client: "Zefor · Podcast", title: "FOYA — Video Podcast",
+    eps: [["cYxLZQ2sgLw", "1"], ["bSPBlbFpbGY", "2"], ["3RenXFyRuEQ", "3"]],
+    tr: "Çoklu konuşmacı, stüdyo ve uzaktan bağlantı; bölümleme ve ses düzenlemesi.", en: "Multi-guest studio and remote podcast, segmenting and audio." },
   { id: "kdDN0-Ehd4E", featured: true, client: "Pullvibez", title: "Stuttgart Riftbound Regional Vlog",
     tr: "Almanya'daki turnuva atmosferini yansıtan akıcı seyahat vlogu.", en: "Smooth travel vlog capturing a tournament in Germany." },
-  { id: "cYxLZQ2sgLw", featured: true, client: "Zefor", title: "FOYA #1 — Video Podcast",
-    tr: "Çoklu konuşmacı, stüdyo ve uzaktan bağlantı; bölümleme ve ses düzenlemesi.", en: "Multi-guest studio and remote podcast, segmenting and audio." },
-  { id: "4owK64gV4Ds", featured: true, client: "TCG Etkinlik", title: "KartFiyat Expo '26 İzmir Vlog — 1. Bölüm",
+  { featured: true, client: "TCG Etkinlik", title: "KartFiyat Expo '26 İzmir Vlog",
+    eps: [["4owK64gV4Ds", "1"], ["DNqqzY0vayo", "2"]],
     tr: "Fuarda kamera çekimi ve dinamik etkinlik vlogu kurgusu.", en: "On-site filming and a dynamic event vlog edit." },
+  { featured: true, client: "Podcast", title: "Ben Yolcu Sen Hancı",
+    eps: [["HdjJR19brh8", "1"], ["49FPCkomXE8", "2"]],
+    tr: "Çoklu kamera ve dinamik ses tasarımıyla podcast kurgusu.", en: "Multi-cam podcast edit with dynamic sound design." },
   { id: "6uh8q_SFcao", featured: true, client: "Vlog", title: "Rotamız Kamp — Dikili Tekne Vlogu",
     tr: "Drone çekimleri, atmosferik renk ve uzun format hikâye kurgusu.", en: "Drone shots, atmospheric grading, long-form storytelling." },
-  { id: "HdjJR19brh8", featured: true, client: "Podcast", title: "Ben Yolcu Sen Hancı / Bölüm 1",
-    tr: "Çoklu kamera ve dinamik ses tasarımıyla podcast kurgusu.", en: "Multi-cam podcast edit with dynamic sound design." },
-  { id: "UU2DHiY1d0k", featured: true, client: "Vlog", title: "Türkiye'nin İlk Trollü: Korcan Cinemre!",
+  { id: "UU2DHiY1d0k", client: "Vlog", title: "Türkiye'nin İlk Trollü: Korcan Cinemre!",
     tr: "Etkileşimi yüksek tutan tempolu vlog kurgusu.", en: "High-tempo vlog edit built for engagement." },
   { id: "DiVrMktsTSc", client: "Röportaj", title: "Trabzonspor Başkan Adayı Röportajı",
     tr: "İzleyiciyi sıkmayan ses, renk ve ritim düzenlemesi.", en: "Interview edit with clean audio, color and pacing." },
-  { id: "JZSL0-u7VdQ", client: "Vlog", title: "Tekirdağ'da Tolga Demirci Ev Ziyareti",
-    tr: "Sinematik detaylarla hazırlanan gezi vlogu.", en: "Travel vlog with cinematic details." },
-  { id: "DNqqzY0vayo", client: "TCG Etkinlik", title: "KartFiyat Expo '26 İzmir Vlog — 2. Bölüm",
-    tr: "Fuar serisinin devamı; saha çekimi ve post-prodüksiyon.", en: "Second part of the expo series: filming and post." },
-  { id: "49FPCkomXE8", client: "Podcast", title: "Ben Yolcu Sen Hancı / Bölüm 2",
-    tr: "Uzun formatta ritmi koruyan akış.", en: "Long-form flow that keeps the rhythm." },
   { id: "7RIZbmGO_7w", client: "Vlog", title: "Şampiyonluk Vlogu!",
     tr: "Anın coşkusunu yansıtan renk ve geçişler.", en: "Color and transitions that capture the moment." },
   { id: "vtBljBCqD30", client: "Vlog", title: "Trabzon Ziyareti!",
@@ -487,7 +490,7 @@ const I18N = {
     "hero.title": "I edit<br><span class=\"outline\">videos</span><br>people watch.",
     "hero.lead": "Reels, TikTok, Shorts and YouTube editing, stream clips, motion graphics and end-to-end social media management for brands, agencies and creators.",
     "hero.cta1": "See My Work", "hero.cta2": "Message on Instagram",
-    "stat.videos": "published pieces", "stat.clients": "brands & channels", "stat.platforms": "channels fully managed",
+    "stat.views": "monthly views", "stat.channels": "channels: all content + account management", "stat.clients": "brands & channels",
     "clients.label": "Brands & channels I've worked with",
     "services.title": "Services", "services.sub": "I can handle everything from raw footage to publishing, or just the part you need.",
     "short.title": "Short Form", "short.sub": "Reels, TikTok and Shorts: edits that hook in 3 seconds and hold to the end.",
@@ -527,6 +530,15 @@ function card(item, vertical, extraTag) {
     return `<article class="card"><div class="media ${item.v ? "v" : "h"} local">
       <video src="${item.src}.mp4" poster="${item.src}.jpg" muted loop playsinline preload="none" aria-label="${esc(item.title)}"></video></div>
       <div class="info"><span class="client">${esc(item.client)}</span><h3>${esc(item.title)}</h3><p>${esc(desc)}</p></div></article>`;
+  }
+  if (item.eps) {
+    const first = item.eps[0][0];
+    const epLabel = lang === "en" ? "Ep." : "Bölüm";
+    return `<article class="card"><div class="media h" data-yt="${first}" role="button" tabindex="0" aria-label="${esc(item.title)}">
+        <span class="tag">${item.eps.length} ${lang === "en" ? "episodes" : "bölüm"}</span>
+        <img loading="lazy" src="https://i.ytimg.com/vi/${first}/hqdefault.jpg" alt="${esc(item.title)}"><span class="play"></span></div>
+      <div class="info"><span class="client">${esc(item.client)}</span><h3>${esc(item.title)}</h3><p>${esc(desc)}</p>
+        <div class="eps">${item.eps.map(([id, n], i) => `<button class="ep${i ? "" : " active"}" data-ep="${id}">${epLabel} ${n}</button>`).join("")}</div></div></article>`;
   }
   if (!item.id) {
     return `<article class="card ph"><div class="media ${ratio}"><span>${t("pending")}</span></div>
@@ -614,6 +626,17 @@ function play(media) {
     `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0" title="YouTube" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`);
 }
 document.addEventListener("click", e => {
+  const ep = e.target.closest(".ep");
+  if (ep) {
+    const card = ep.closest(".card"), m = card.querySelector(".media");
+    card.querySelectorAll(".ep").forEach(b => b.classList.toggle("active", b === ep));
+    const playing = !!m.querySelector("iframe");
+    m.querySelector("iframe")?.remove();
+    m.dataset.yt = ep.dataset.ep;
+    m.querySelector("img").src = `https://i.ytimg.com/vi/${ep.dataset.ep}/hqdefault.jpg`;
+    if (playing) play(m);
+    return;
+  }
   const media = e.target.closest(".media[data-yt]");
   if (media) return play(media);
   const f = e.target.closest(".filter");
