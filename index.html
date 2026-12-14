@@ -52,11 +52,16 @@
   .stat span { color: var(--muted); font-size: .9rem; display: block; max-width: 11rem; line-height: 1.35; }
 
   /* CLIENTS STRIP */
-  .clients { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 2rem 0; background: var(--bg2); }
-  .clients .wrap { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-  .clients-label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; flex-shrink: 0; }
-  .client-list { display: flex; gap: .8rem 2.2rem; flex-wrap: wrap; }
-  .client-list span { font-weight: 800; font-size: 1.15rem; color: #d4d4d4; letter-spacing: .5px; }
+  .clients { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.6rem 0 1.8rem; background: var(--bg2); overflow: hidden; }
+  .clients-label { color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; text-align: center; margin-bottom: 1.1rem; }
+  .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .group { display: flex; align-items: center; flex-shrink: 0; }
+  .group span { font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 2.1rem); color: #e5e5e5; white-space: nowrap; padding: 0 2.2rem; position: relative; }
+  .group span::after { content: ""; position: absolute; right: -5px; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%; background: var(--accent); }
+  @keyframes slide { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .marquee { overflow-x: auto; } }
 
   /* SECTIONS */
   section.block { padding: 6rem 0 2rem; }
@@ -213,11 +218,9 @@
 </header>
 
 <div class="clients">
-  <div class="wrap">
-    <span class="clients-label" data-i18n="clients.label">Çalıştığım marka ve kanallar</span>
-    <div class="client-list">
-      <span>VitrA</span><span>Cappatria</span><span>Mr.Fast19</span><span>Zefor</span><span>Pullvibez</span><span>Mertikras</span><span>Fatih Yasin</span><span>Mehmet Usta</span><span>GenBee Digital</span><span>Balıkçım Şişli</span><span>Taksim Meydan Kahvesi</span>
-    </div>
+  <p class="clients-label" data-i18n="clients.label">Çalıştığım marka ve kanallar</p>
+  <div class="marquee" aria-label="Markalar ve kanallar">
+    <div class="track"><div class="group"><span>VitrA</span><span>Fatih Yasin</span><span>Zefor</span><span>Mr.Fast19</span><span>Cappatria</span><span>GenBee Digital</span><span>Pullvibez</span><span>Mertikras</span><span>Mehmet Usta</span><span>Balıkçım Şişli</span><span>Taksim Meydan Kahvesi</span></div><div class="group" aria-hidden="true"><span>VitrA</span><span>Fatih Yasin</span><span>Zefor</span><span>Mr.Fast19</span><span>Cappatria</span><span>GenBee Digital</span><span>Pullvibez</span><span>Mertikras</span><span>Mehmet Usta</span><span>Balıkçım Şişli</span><span>Taksim Meydan Kahvesi</span></div></div>
   </div>
 </div>
 
@@ -392,33 +395,32 @@ const SHORT_FILTERS = [
 const SHORTS = [
   { id: "J4kjWoZwkhU", cat: "brand", featured: true, client: "VitrA", title: "Vitra Reklam Filmi",
     tr: "Kurumsal kimliğe uygun renk paleti ve zarif geçişlerle dijital reklam.", en: "Digital ad with a brand-aligned palette and elegant transitions." },
-  { id: "aTrOt71zLi4", cat: "brand", featured: true, client: "Cappatria", title: "Cappatria Otel Tanıtımı",
-    tr: "Mekânın mimarisini ve atmosferini yansıtan sinematik tanıtım.", en: "Cinematic promo capturing the hotel's architecture and mood." },
-  { id: "EmKa578SmYQ", cat: "tcg", featured: true, client: "Yayın Kesiti", title: "Kuzey Güney",
-    tr: "Jump-cut ve pop-up ses efektleriyle yayın kesiti.", en: "Stream clip with jump-cuts and pop-up sound effects." },
-  { id: "mtxJWHAMjo4", cat: "tcg", featured: true, client: "Pokémon TCG", title: "Pokémon Paket Açılışı",
-    tr: "Hit kartın çıktığı anı öne çeken, temposu düşmeyen paket açılış kurgusu.", en: "Pack-opening edit that builds to the big pull and keeps the pace up." },
-  { id: "nYZTGTp7Zj8", cat: "brand", featured: true, client: "Mehmet Usta", title: "Mehmet Usta Reklamı",
-    tr: "Ürünü öne çıkaran yakın planlar ve iştah açıcı renkler.", en: "Close-up food shots and appetizing color work." },
-  { id: "R-Ife3imLss", cat: "vlog", featured: true, client: "Mr.Fast19", title: "Sokak Adı",
-    tr: "Speed-ramp ve zoom efektleriyle tempolu sokak vlogu.", en: "Fast-paced street vlog with speed-ramps and zooms." },
-  { id: "71pY2jWlUhg", cat: "concept", featured: true, client: "Zefor", title: "O mu Bu mu?",
-    tr: "Dinamik altyazı ve yüksek ritimli konsept içerik.", en: "Concept short with dynamic captions and high tempo." },
-
-  { id: "GBRfMOOAw68", cat: "brand", client: "Mehmet Usta", title: "Mehmet Usta Reklamı 2",
-    tr: "Sosyal medya akışına uygun dinamik lokanta tanıtımı.", en: "Dynamic restaurant promo made for social feeds." },
   { id: "eVbawF2ev2g", cat: "vlog", featured: true, client: "Fatih Yasin", title: "Haluk Abi",
     tr: "Hareketli ve eğlenceli vlog kurgusu.", en: "Lively, fun vlog edit." },
-  { id: "EjTDIta4sZo", cat: "vlog", client: "Mr.Fast19", title: "Çorum'da Ne Yapılır?",
+  { id: "R-Ife3imLss", cat: "vlog", featured: true, client: "Mr.Fast19", title: "Sokak Adı",
+    tr: "Speed-ramp ve zoom efektleriyle tempolu sokak vlogu.", en: "Fast-paced street vlog with speed-ramps and zooms." },
+  { id: "aTrOt71zLi4", cat: "brand", featured: true, client: "Cappatria", title: "Cappatria Otel Tanıtımı",
+    tr: "Mekânın mimarisini ve atmosferini yansıtan sinematik tanıtım.", en: "Cinematic promo capturing the hotel's architecture and mood." },
+  { id: "71pY2jWlUhg", cat: "concept", featured: true, client: "Zefor", title: "O mu Bu mu?",
+    tr: "Dinamik altyazı ve yüksek ritimli konsept içerik.", en: "Concept short with dynamic captions and high tempo." },
+  { id: "EjTDIta4sZo", cat: "vlog", featured: true, client: "Mr.Fast19", title: "Çorum'da Ne Yapılır?",
     tr: "Akıcı sahneler ve müzik uyumuyla gezi vlogu.", en: "Travel vlog with smooth scenes and music sync." },
+  { id: "nYZTGTp7Zj8", cat: "brand", featured: true, client: "Mehmet Usta", title: "Mehmet Usta Reklamı",
+    tr: "Ürünü öne çıkaran yakın planlar ve iştah açıcı renkler.", en: "Close-up food shots and appetizing color work." },
+  { id: "xB20i-qYAs0", cat: "concept", featured: true, client: "Zefor", title: "Kör Sıralama",
+    tr: "Stüdyo çekimi ve seslendirmeyle konsept içerik.", en: "Studio concept piece with voice-over." },
+  { id: "GBRfMOOAw68", cat: "brand", client: "Mehmet Usta", title: "Mehmet Usta Reklamı 2",
+    tr: "Sosyal medya akışına uygun dinamik lokanta tanıtımı.", en: "Dynamic restaurant promo made for social feeds." },
   { id: "hVzPVlv1Ej4", cat: "vlog", client: "Vlog", title: "Hollanda'da Bir Gün!",
     tr: "Seyahat hissini veren renkler ve hızlı geçişler.", en: "Travel-feel color and quick transitions." },
   { id: "7rRMl2Z8s5E", cat: "vlog", client: "Vlog", title: "Dövme Yaptırırken...",
     tr: "Hikâye odaklı, eğlenceli vlog kurgusu.", en: "Story-driven, fun vlog edit." },
-  { id: "xB20i-qYAs0", cat: "concept", client: "Zefor", title: "Kör Sıralama",
-    tr: "Stüdyo çekimi ve seslendirmeyle konsept içerik.", en: "Studio concept piece with voice-over." },
   { id: "bgd-HD6xLWY", cat: "concept", client: "AI", title: "Yapay Zeka ile Üretim",
     tr: "AI görsel ve seslendirmenin birleştiği deneme.", en: "Experiment combining AI visuals and voice." },
+  { id: "EmKa578SmYQ", cat: "tcg", client: "Yayın Kesiti", title: "Kuzey Güney",
+    tr: "Jump-cut ve pop-up ses efektleriyle yayın kesiti.", en: "Stream clip with jump-cuts and pop-up sound effects." },
+  { id: "mtxJWHAMjo4", cat: "tcg", client: "Pokémon TCG", title: "Pokémon Paket Açılışı",
+    tr: "Hit kartın çıktığı anı öne çeken, temposu düşmeyen paket açılış kurgusu.", en: "Pack-opening edit that builds to the big pull and keeps the pace up." },
 ];
 
 // AJANS / MARKA İŞLERİ — gıda markası Reels linklerini buraya ekle
